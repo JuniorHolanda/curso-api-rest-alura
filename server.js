@@ -1,4 +1,4 @@
-import http from 'http';
+import app from "./src/app.js";
 
 const PORT = 3000;
 
@@ -8,12 +8,12 @@ const rout = {
   '/admin': 'você acessou a admin',
 };
 
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Type-Text': 'text/plain' });
-  res.end(rout[req.url]);
-});
+// const server = http.createServer((req, res) => {
+//   res.writeHead(200, { 'Type-Text': 'text/plain' });
+//   res.end(rout[req.url]);
+// });
 
-server.listen(PORT, () => {
+app.listen(PORT, () => {
   console.log(`servidor ouvindo na porta ${PORT}`);
 });
 
